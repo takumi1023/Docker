@@ -30,7 +30,9 @@ COPY . .
 RUN mkdir -p /app/models
 
 # Download GPT4All model during build
-RUN wget -O /app/models/gpt4all-lora-quantized.bin https://the-eye.eu/public/AI/models/nomic-ai/gpt4all/gpt4all-lora-quantized.bin
+# Copy the local model file into the container
+COPY ./models/gpt4all-lora-quantized.bin /app/models/gpt4all-lora-quantized.bin
+
 
 # Expose port
 EXPOSE 8000
